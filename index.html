@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year, Raneem ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ================= 1. LOCK SCREEN ================= -->
+  <section id="lock-screen">
+    <div class="top-banner">
+      <h2>New Year</h2>
+      <div class="bear-icon">🧸</div>
+    </div>
+
+    <div class="password-section">
+      <h1>Happy New Year</h1>
+      <p class="password-subtitle">Type the password to open it</p>
+      <input 
+        type="text" 
+        id="password-input" 
+        class="input-pill" 
+        placeholder="password" 
+        autocomplete="off"
+      />
+      <button id="unlock-btn" class="unlock-btn">UNLOCK</button>
+      <div id="error-msg" class="error-msg">Wrong password, Raneem! Try again ❤️</div>
+    </div>
+
+    <!-- Festive Christmas Tree SVG -->
+    <div class="tree-container">
+      <svg viewBox="0 0 220 240" width="100%" height="100%">
+        <rect x="96" y="195" width="28" height="32" rx="4" fill="#4a2e1b"/>
+        <polygon points="110,25 55,95 165,95" fill="#1b4328"/>
+        <polygon points="110,60 40,145 180,145" fill="#153820"/>
+        <polygon points="110,100 25,198 195,198" fill="#0f2b18"/>
+        <path d="M110 28 C90 10, 75 25, 95 35 C75 45, 90 55, 110 38 C130 55, 145 45, 125 35 C145 25, 130 10, 110 28 Z" fill="#8e1620"/>
+        <circle cx="110" cy="34" r="6" fill="#b81d2a"/>
+        <circle cx="95" cy="75" r="5" fill="#d4af37"/>
+        <circle cx="128" cy="82" r="5" fill="#b81d2a"/>
+        <circle cx="80" cy="125" r="6" fill="#b81d2a"/>
+        <circle cx="112" cy="118" r="5" fill="#f5ebd6"/>
+        <circle cx="142" cy="130" r="6" fill="#d4af37"/>
+        <circle cx="65" cy="175" r="6" fill="#d4af37"/>
+        <circle cx="98" cy="168" r="6" fill="#b81d2a"/>
+        <circle cx="130" cy="180" r="5" fill="#f5ebd6"/>
+        <circle cx="158" cy="172" r="6" fill="#b81d2a"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= 2. MAIN SURPRISE PAGE ================= -->
+  <main id="main-content">
+    <div class="container">
+
+      <!-- GREETING CARD WITH RED BOW -->
+      <div class="lace-card-wrapper">
+        <div class="lace-inner-border">
+          <svg class="card-bow" viewBox="0 0 160 90">
+            <path d="M80 42 C45 5, 15 28, 55 48 C25 65, 45 82, 80 52 C115 82, 135 65, 105 48 C145 28, 115 5, 80 42 Z" fill="#85121c"/>
+            <path d="M68 50 L45 85 L62 82 L76 54 Z" fill="#6b0d15"/>
+            <path d="M92 50 L115 85 L98 82 L84 54 Z" fill="#6b0d15"/>
+            <ellipse cx="80" cy="46" rx="11" ry="9" fill="#a81926"/>
+          </svg>
+
+          <h2>Happy New Year, Raneem</h2>
+          <p>
+            My love! I hope this year brings you all the happiness and magic you deserve.
+          </p>
+          <p>
+            I'm so grateful to have you in my life, and I hope we make a million more beautiful memories together.
+          </p>
+          <p>
+            No matter what this year brings, I always want you by my side. I love you endlessly.
+          </p>
+          <p>
+            Here's to us and to many more years together.
+          </p>
+        </div>
+      </div>
+
+      <!-- SPINNING VINYL MUSIC PLAYER -->
+      <div class="music-section">
+        <h2 class="script-heading">Play our song</h2>
+        <div class="vinyl-wrapper" id="vinyl-player" title="Click to play/pause music">
+          <div class="vinyl-disc" id="vinyl-disc">
+            <div class="vinyl-label">
+              <span>For Raneem</span>
+              <div class="play-icon" id="play-status">▶</div>
+            </div>
+          </div>
+        </div>
+        <p class="music-hint" id="music-hint">Tap the record to play</p>
+      </div>
+
+      <!-- 5 PHOTO MEMORIES GALLERY -->
+      <div class="gallery-section">
+
+        <!-- PHOTO 1 -->
+        <div class="memory-item">
+          <h3 class="memory-caption">Our Beginning</h3>
+          <div class="star-frame">
+            <div class="photo-box">
+              <img src="photo1.jpg" alt="Memory 1" onerror="this.style.display='none'">
+              <div class="photo-placeholder">
+                <span>📸</span>
+                <p>Photo 1<br>(Replace <b>photo1.jpg</b>)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHOTO 2 -->
+        <div class="memory-item">
+          <h3 class="memory-caption">Sweetest Moments</h3>
+          <div class="star-frame">
+            <div class="photo-box">
+              <img src="photo2.jpg" alt="Memory 2" onerror="this.style.display='none'">
+              <div class="photo-placeholder">
+                <span>📸</span>
+                <p>Photo 2<br>(Replace <b>photo2.jpg</b>)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHOTO 3 -->
+        <div class="memory-item">
+          <h3 class="memory-caption">Unforgettable Days</h3>
+          <div class="star-frame">
+            <div class="photo-box">
+              <img src="photo3.jpg" alt="Memory 3" onerror="this.style.display='none'">
+              <div class="photo-placeholder">
+                <span>📸</span>
+                <p>Photo 3<br>(Replace <b>photo3.jpg</b>)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHOTO 4 -->
+        <div class="memory-item">
+          <h3 class="memory-caption">Always Together</h3>
+          <div class="star-frame">
+            <div class="photo-box">
+              <img src="photo4.jpg" alt="Memory 4" onerror="this.style.display='none'">
+              <div class="photo-placeholder">
+                <span>📸</span>
+                <p>Photo 4<br>(Replace <b>photo4.jpg</b>)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHOTO 5 -->
+        <div class="memory-item">
+          <h3 class="memory-caption">Forever &amp; Always</h3>
+          <div class="star-frame">
+            <div class="photo-box">
+              <img src="photo5.jpg" alt="Memory 5" onerror="this.style.display='none'">
+              <div class="photo-placeholder">
+                <span>📸</span>
+                <p>Photo 5<br>(Replace <b>photo5.jpg</b>)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SECRET MESSAGE GIFT BOX -->
+      <div class="secret-section">
+        <h2 class="script-heading">My secret message</h2>
+
+        <div class="gift-container" id="gift-box">
+          <div class="gift-box-art">
+            <svg viewBox="0 0 200 200" width="100%" height="100%">
+              <rect x="30" y="75" width="140" height="110" rx="8" fill="#82151e" stroke="#f5ebd6" stroke-width="4"/>
+              <line x1="65" y1="75" x2="65" y2="185" stroke="#1e462a" stroke-width="12" opacity="0.7"/>
+              <line x1="135" y1="75" x2="135" y2="185" stroke="#1e462a" stroke-width="12" opacity="0.7"/>
+              <line x1="30" y1="115" x2="170" y2="115" stroke="#1e462a" stroke-width="12" opacity="0.7"/>
+              <line x1="30" y1="155" x2="170" y2="155" stroke="#1e462a" stroke-width="12" opacity="0.7"/>
+              <rect x="22" y="55" width="156" height="26" rx="6" fill="#991924" stroke="#f5ebd6" stroke-width="4"/>
+              <rect x="90" y="55" width="20" height="130" fill="#d4af37"/>
+              <path d="M100 55 C70 20, 45 42, 82 55 C45 65, 65 80, 100 58 C135 80, 155 65, 118 55 C155 42, 130 20, 100 55 Z" fill="#b81d2a" stroke="#f5ebd6" stroke-width="2"/>
+              <circle cx="100" cy="55" r="8" fill="#d4af37"/>
+            </svg>
+          </div>
+          <p class="tap-hint" id="tap-hint">TAP TO OPEN</p>
+        </div>
+
+        <div class="secret-letter" id="secret-letter">
+          <div class="wax-seal">♥</div>
+          <p>
+            "If I could choose one person to have in every lifetime, it would always be you, Raneem."
+          </p>
+          <p>
+            You're my favorite part of every year, and my wish for every year to come.
+          </p>
+          <div class="signature">Forever Yours ❤️</div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <audio id="bg-music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,582 @@
+:root {
+  --burgundy-dark: #38080c;
+  --burgundy-main: #580c14;
+  --burgundy-light: #7a141e;
+  --cream-bg: #ebe3d5;
+  --cream-card: #f7f2e7;
+  --gold-accent: #c59b48;
+  --text-dark: #3b1719;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Cormorant Garamond', serif;
+  background-color: var(--burgundy-dark);
+  color: var(--cream-card);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ================= LOCK SCREEN ================= */
+#lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: var(--cream-bg);
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(180, 165, 145, 0.25) 2px, transparent 2.5px),
+    repeating-linear-gradient(45deg, rgba(160, 140, 120, 0.08) 0px, rgba(160, 140, 120, 0.08) 4px, transparent 4px, transparent 12px),
+    repeating-linear-gradient(-45deg, rgba(160, 140, 120, 0.08) 0px, rgba(160, 140, 120, 0.08) 4px, transparent 4px, transparent 12px);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 35px 20px 25px;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+#lock-screen.unlocked {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.05);
+}
+
+.top-banner {
+  background: linear-gradient(145deg, #631118, #44080d);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 12px 25px rgba(56, 8, 12, 0.25);
+  max-width: 360px;
+  width: 100%;
+  justify-content: center;
+}
+
+.top-banner h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5rem;
+  color: #f9f3e8;
+  font-weight: 400;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.bear-icon {
+  font-size: 2.8rem;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+  animation: bounce 2.5s infinite ease-in-out;
+}
+
+.password-section {
+  text-align: center;
+  width: 100%;
+  max-width: 320px;
+  margin: 15px 0;
+}
+
+.password-section h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.9rem;
+  color: var(--burgundy-main);
+  font-weight: 400;
+  margin-bottom: 6px;
+}
+
+.password-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 2.2px;
+  color: var(--burgundy-main);
+  font-weight: 600;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.input-pill {
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 50px;
+  border: 1.5px solid #9c7b65;
+  background: rgba(255, 252, 247, 0.9);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  letter-spacing: 3px;
+  text-align: center;
+  color: var(--burgundy-dark);
+  outline: none;
+  margin-bottom: 14px;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-pill:focus {
+  border-color: var(--burgundy-main);
+  box-shadow: 0 0 0 3px rgba(88, 12, 20, 0.15);
+}
+
+.input-pill.shake {
+  animation: shake 0.4s ease-in-out;
+  border-color: #c92a2a;
+}
+
+.unlock-btn {
+  width: 75%;
+  padding: 11px 24px;
+  border-radius: 50px;
+  border: 1.5px solid #9c7b65;
+  background: rgba(255, 252, 247, 0.85);
+  color: var(--burgundy-main);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.unlock-btn:hover {
+  background: var(--burgundy-main);
+  color: #fff;
+  border-color: var(--burgundy-main);
+  transform: translateY(-2px);
+}
+
+.error-msg {
+  color: #b01e1e;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  margin-top: 8px;
+  height: 16px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tree-container {
+  width: 210px;
+  max-width: 55vw;
+  margin-top: 10px;
+  filter: drop-shadow(0 12px 18px rgba(0,0,0,0.22));
+}
+
+/* ================= MAIN CONTENT (WOODEN BACKGROUND) ================= */
+#main-content {
+  display: none;
+  min-height: 100vh;
+  background-color: #3d090e;
+  background-image: 
+    repeating-linear-gradient(90deg, rgba(20, 2, 4, 0.35) 0px, rgba(20, 2, 4, 0.35) 2px, transparent 2px, transparent 14px),
+    repeating-linear-gradient(90deg, rgba(110, 20, 30, 0.15) 0px, rgba(110, 20, 30, 0.15) 6px, transparent 6px, transparent 28px),
+    radial-gradient(circle at center, #520c13 0%, #2b0508 100%);
+  padding: 40px 18px 80px;
+  flex-direction: column;
+  align-items: center;
+}
+
+#main-content.visible {
+  display: flex;
+  animation: fadeIn 1.2s ease forwards;
+}
+
+.container {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 45px;
+}
+
+/* ================= LACE GREETING CARD ================= */
+.lace-card-wrapper {
+  position: relative;
+  width: 100%;
+  background: var(--cream-card);
+  padding: 14px;
+  border-radius: 16px;
+  box-shadow: 
+    0 0 0 6px var(--cream-card),
+    0 0 0 9px rgba(247, 242, 231, 0.4),
+    0 18px 35px rgba(0, 0, 0, 0.55);
+  margin-top: 25px;
+}
+
+.lace-inner-border {
+  border: 2px dashed #c4a77d;
+  border-radius: 12px;
+  padding: 45px 24px 32px;
+  text-align: center;
+  color: var(--text-dark);
+  position: relative;
+  background: radial-gradient(circle, #fdfbf7 60%, #f2e8d5 100%);
+}
+
+.card-bow {
+  position: absolute;
+  top: -42px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,0.25));
+}
+
+.lace-inner-border h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.7rem;
+  color: var(--burgundy-main);
+  font-weight: 400;
+  margin-bottom: 14px;
+}
+
+.lace-inner-border p {
+  font-size: 1.12rem;
+  line-height: 1.65;
+  margin-bottom: 14px;
+  font-weight: 500;
+  color: #421c1e;
+}
+
+.lace-inner-border p:last-child {
+  margin-bottom: 0;
+  font-weight: 700;
+  color: var(--burgundy-main);
+}
+
+/* ================= VINYL MUSIC PLAYER ================= */
+.music-section {
+  text-align: center;
+  width: 100%;
+}
+
+.script-heading {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.6rem;
+  color: #f9f1e4;
+  font-weight: 400;
+  margin-bottom: 20px;
+  text-shadow: 0 3px 10px rgba(0,0,0,0.4);
+}
+
+.vinyl-wrapper {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  margin: 0 auto;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.vinyl-wrapper:hover {
+  transform: scale(1.03);
+}
+
+.vinyl-disc {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: 
+    repeating-radial-gradient(
+      circle at center,
+      #4a0910 0px,
+      #4a0910 3px,
+      #2a0408 4px,
+      #5e0e16 6px
+    );
+  box-shadow: 
+    0 14px 30px rgba(0, 0, 0, 0.65),
+    inset 0 0 15px rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.vinyl-disc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 45deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.14) 35deg,
+    transparent 70deg,
+    transparent 180deg,
+    rgba(255, 255, 255, 0.14) 215deg,
+    transparent 250deg
+  );
+  pointer-events: none;
+}
+
+.vinyl-disc.playing {
+  animation: spin 6s linear infinite;
+}
+
+.vinyl-label {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: #f5ebd6;
+  border: 3px solid #c59b48;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--burgundy-main);
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.vinyl-label span {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.play-icon {
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+.music-hint {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+  color: rgba(249, 241, 228, 0.7);
+  margin-top: 12px;
+  text-transform: uppercase;
+}
+
+/* ================= 5 PHOTO MEMORIES GALLERY ================= */
+.gallery-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 38px;
+}
+
+.memory-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.memory-caption {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.1rem;
+  color: #f7eedc;
+  margin-bottom: 12px;
+  font-weight: 400;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.star-frame {
+  width: 290px;
+  max-width: 88vw;
+  padding: 18px;
+  background-color: #f7f0e2;
+  background-image: 
+    radial-gradient(var(--burgundy-dark) 20%, transparent 21%),
+    radial-gradient(var(--burgundy-dark) 20%, transparent 21%);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+  border-radius: 6px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6);
+  position: relative;
+  transition: transform 0.35s ease;
+}
+
+.star-frame:hover {
+  transform: translateY(-4px) scale(1.01);
+}
+
+.photo-box {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background-color: #1f1b1c;
+  border: 3px solid #f7f0e2;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.12);
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.star-frame:hover .photo-box img {
+  filter: grayscale(0%) contrast(1.05);
+  transform: scale(1.03);
+}
+
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  color: #d6c7b2;
+  background: linear-gradient(135deg, #2b1d1e, #1a1112);
+  pointer-events: none;
+}
+
+.photo-placeholder span {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.photo-placeholder p {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  line-height: 1.5;
+}
+
+/* ================= SECRET MESSAGE GIFT BOX ================= */
+.secret-section {
+  text-align: center;
+  width: 100%;
+  margin-top: 10px;
+  padding-bottom: 30px;
+}
+
+.gift-container {
+  cursor: pointer;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.gift-container:hover {
+  transform: scale(1.06);
+}
+
+.gift-box-art {
+  width: 190px;
+  margin: 0 auto;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));
+  animation: pulseGift 2.5s infinite ease-in-out;
+}
+
+.tap-hint {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 2.5px;
+  color: #e6d7c3;
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+.secret-letter {
+  display: none;
+  position: relative;
+  background: #f5ecdc;
+  color: var(--text-dark);
+  padding: 42px 26px 32px;
+  border-radius: 8px;
+  max-width: 340px;
+  margin: 25px auto 0;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.65);
+  border: 1px solid #d4bfa0;
+  animation: popUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.secret-letter.revealed {
+  display: block;
+}
+
+.wax-seal {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #a81c27, #5c0910);
+  border: 3px solid #780d16;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5d0d3;
+  font-size: 1.3rem;
+}
+
+.secret-letter p {
+  font-size: 1.15rem;
+  line-height: 1.65;
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.secret-letter .signature {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.9rem;
+  font-style: normal;
+  color: var(--burgundy-main);
+  margin-top: 8px;
+}
+
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 1em;
+  user-select: none;
+  pointer-events: none;
+  z-index: 50;
+  animation: fall linear infinite;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pulseGift {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-6px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popUp {
+  from { opacity: 0; transform: scale(0.85) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes fall {
+  to { transform: translateY(105vh) rotate(360deg); }
+}
