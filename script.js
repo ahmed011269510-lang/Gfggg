@@ -1,5 +1,5 @@
 // ================= CONFIGURATION =================
-const CORRECT_PASSWORD = "11/10/2025";
+const CORRECT_PASSWORD = "1111";
 
 const lockScreen = document.getElementById("lock-screen");
 const mainContent = document.getElementById("main-content");
